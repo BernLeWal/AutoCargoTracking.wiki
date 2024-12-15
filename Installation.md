@@ -4,7 +4,11 @@
 
 ## Pre-Requisites for Windows Hosts
 We need to use all in a linux environment, therefore we utilize WSL 2
-* Install wsl 2 for windows
+* Install wsl 2 for windows  
+(see https://documentation.ubuntu.com/wsl/en/latest/guides/install-ubuntu-wsl2/)
+```shell
+wsl --install
+```
 * Install "Ubuntu 18 LTS" via Microsoft Store
 * Run Ubuntu BASH, to execute all of the following commands.
 
@@ -17,7 +21,7 @@ sudo su
 * Update Linux packages
 ```shell
 apt update -y && upgrade -y
-apt install unzip -y
+apt install unzip tree -y
 ```
 
 * Install Python (version 2)
@@ -96,6 +100,7 @@ yarn install
 
 # Running
 
+## Start the Frontend (WebSite)
 Switch in the directory of the computer_code
 ```shell
 cd ~/AutoCargoTracking/computer_code
@@ -107,3 +112,9 @@ yarn run dev
 ```
 
 Open: http://localhost:5173/ in the browser
+
+## Start the Backend (position tracking)
+```shell
+cd ~/AutoCargoTracking
+python3 api/index.py
+```
