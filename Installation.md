@@ -1,11 +1,109 @@
 # Installation
 
-# Pre-Requisites
-* Auf Windows-PCs ist Ubuntu im WSL notwendig: siehe https://documentation.ubuntu.com/wsl/en/latest/guides/install-ubuntu-wsl2/
-  * in der Kommandozeile: ```wsl --install```
-  * im Microsoft Store: "Ubuntu" installieren
-  Alle weiteren Befehle werden in der Ubuntu-Bash Kommandozeile ausgeführt
-* Install NodeJS, siehe https://nodejs.org/en/download/package-manager
-# Repository clonen
-* ```git clone https://github.com/BernLeWal/AutoCargoTracking```
-* ```cd AutoCargoTracking```
+**ATTENTION: You MUST use Ubuntu 18 LTS - not newer!**
+
+## Pre-Requisites for Windows Hosts
+We need to use all in a linux environment, therefore we utilize WSL 2
+* Install wsl 2 for windows
+* Install "Ubuntu 18 LTS" via Microsoft Store
+* Run Ubuntu BASH, to execute all of the following commands.
+
+## Prepare Linux
+ATTENTION: Run the following commands all from su!
+```shell
+sudo su
+```
+
+* Update Linux packages
+```shell
+apt update -y && upgrade -y
+apt install unzip -y
+```
+
+* Install Python (version 2)
+```shell
+apt install python python-pip
+# verify
+python --version
+# should return:
+# Python 2.7.17
+```
+
+* Install Python3
+```shell
+apt install python3 python3-pip -y
+# verify
+python3 --version
+# should return:
+# Python 3.6.9
+```
+
+* Install NodeJS 
+(see https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-18-04)
+```shell
+apt -y install curl dirmngr apt-transport-https lsb-release ca-certificates
+curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh  
+bash nodesource_setup.sh
+apt-get install -y nodejs
+# verify
+node -v
+# should return:
+# v16.20.2
+npm -v
+# should return:
+# 8.19.4
+```
+
+* Install yarn
+```shell
+npm install --global yarn
+# verify
+yarn --version
+# should return:
+# 1.22.22
+```
+
+* Install PS3Eye Drivers
+```shell
+apt install libusb-1.0-0-dev -y
+apt install python-numpy python3-numpy -y
+apt install cython cython3 -y
+apt install ffmpeg -y
+# verify
+ffmpeg -version
+```
+
+## Install pseyepy
+See https://github.com/bensondaled/pseyepy?tab=readme-ov-file  
+ATTENTION: Run it from your user - not su!
+
+```shell
+git clone https://github.com/bensondaled/pseyepy.git
+cd pseyepy
+sudo python setup.py install
+```
+
+## Install Low Cost Mocap
+See https://github.com/BernLeWal/AutoCargoTracking  
+ATTENTION: Run it from your user - not su!
+
+```shell
+git clone https://github.com/BernLeWal/AutoCargoTracking.git
+cd AutoCargoTracking
+cd computer_code
+yarn install
+```
+
+# Running
+
+Switch in the directory of the computer_code
+```shell
+cd ~/AutoCargoTracking/computer_code
+```
+
+And run the following command to start the website:
+```shell
+yarn run dev
+```
+
+Open: http://localhost:5173/ in the browser
