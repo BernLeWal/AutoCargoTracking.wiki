@@ -114,7 +114,7 @@ cmake --version
 # cmake version 3.16.7
 ```
 
-### Build OpenCV:
+### Install OpenCV from the sources:
 ```shell
 mkdir ~/opencv_build && cd ~/opencv_build
 git clone https://github.com/opencv/opencv.git
@@ -129,16 +129,27 @@ cmake -D CMAKE_BUILD_TYPE=RELEASE \
     -D OPENCV_GENERATE_PKGCONFIG=ON \
     -D OPENCV_EXTRA_MODULES_PATH=~/opencv_build/opencv_contrib/modules \
     -D BUILD_EXAMPLES=ON ..
+```
+
+### Build OpenCV
+* Check the number of cores your processor has
+```shell
+nproc
+# Should return: 8 (or higher)
+```
+
+* Modify the -j parameter according to the number of cores of your processor, e.g. for 8 cores
+```shell
 make -j8
 sudo make install
 
 # verify
 pkg-config --modversion opencv4
 # should return:
-# 4.2.0
+# 4.10.0
 python3 -c "import cv2; print(cv2.__version__)"
 # should return:
-# 4.2.0-dev
+# 4.10.0-dev
 ```
 
 
