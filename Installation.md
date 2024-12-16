@@ -141,6 +141,10 @@ nproc
 * Modify the -j parameter according to the number of cores of your processor, e.g. for 8 cores
 ```shell
 make -j8
+```
+
+* Continue installation
+```shell
 sudo make install
 
 # verify
@@ -152,6 +156,28 @@ python3 -c "import cv2; print(cv2.__version__)"
 # 4.10.0-dev
 ```
 
+* Troubeshooting
+if there is a "module not found error" when using python import cv2, then:
+  1. Search for the python library path where cv2 was installed
+  ```shell
+  find /usr/local/lib -name cv2
+  # should return:
+  # /usr/local/lib/python3.6/site-packages/cv2
+  ```
+
+  2. set the PYTHONPATH environment variable (without the cv2 at the end!), e.g.
+  ```shell
+  export PYTHONPATH=/usr/local/lib/python3.6/site-packages:$PYTHONPATH
+  ```
+
+  3. Try again
+  ```shell
+  python3 -c "import cv2; print(cv2.__version__)"
+  # should return:
+  # 4.10.0-dev
+  ```
+
+  4. Append the export command to your ~/.bashrc file
 
 ## Install Low Cost Mocap
 See https://github.com/BernLeWal/AutoCargoTracking  
